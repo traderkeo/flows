@@ -462,7 +462,18 @@ export function WorkflowRuns({
 
         // Also refresh logs for expanded runs
         for (const executionId of expandedRuns) {
-          await refreshExecutionLogs(executionId);
+          const execution = data.find((item) => item.id === executionId);
+          if (!execution) {
+            continue;
+          }
+
+          // Only refresh logs for executions that are still running or pending
+          if (
+            execution.status === "running" ||
+            execution.status === "pending"
+          ) {
+            await refreshExecutionLogs(executionId);
+          }
         }
       } catch (error) {
         console.error("Failed to poll executions:", error);

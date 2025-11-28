@@ -46,7 +46,7 @@ async function executeWorkflowBackground(
       "[Workflow Execute] Error stack:",
       error instanceof Error ? error.stack : "N/A"
     );
-
+    console.log(workflowExecutions)
     // Update execution record with error
     await db
       .update(workflowExecutions)
